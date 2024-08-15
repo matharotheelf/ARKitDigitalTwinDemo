@@ -1,5 +1,5 @@
 /*
-See LICENSE folder for this sample’s licensing information.
+See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
 Main view controller for the AR experience.
@@ -20,7 +20,6 @@ class ViewController: UIViewController, ARSessionDelegate {
     // Cache for 3D text geometries representing the classification values.
     var modelsForClassification: [ARMeshClassification: ModelEntity] = [:]
 
-    /// - Tag: ViewDidLoad
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -78,7 +77,7 @@ class ViewController: UIViewController, ARSessionDelegate {
         // Note: Ray-cast option ".estimatedPlane" with alignment ".any" also takes the mesh into account.
         let tapLocation = sender.location(in: arView)
         if let result = arView.raycast(from: tapLocation, allowing: .estimatedPlane, alignment: .any).first {
-            // ...
+
             // 2. Visualize the intersection point of the ray with the real-world surface.
             let resultAnchor = AnchorEntity(world: result.worldTransform)
             resultAnchor.addChild(sphere(radius: 0.01, color: .lightGray))
@@ -87,7 +86,6 @@ class ViewController: UIViewController, ARSessionDelegate {
             // 3. Try to get a classification near the tap location.
             //    Classifications are available per face (in the geometric sense, not human faces).
             nearbyFaceWithClassification(to: result.worldTransform.position) { (centerOfFace, classification) in
-                // ...
                 DispatchQueue.main.async {
                     // 4. Compute a position for the text which is near the result location, but offset 10 cm
                     // towards the camera (along the ray) to minimize unintentional occlusions of the text by the mesh.
@@ -138,7 +136,6 @@ class ViewController: UIViewController, ARSessionDelegate {
         }
     }
     
-    /// - Tag: TogglePlaneDetection
     @IBAction func togglePlaneDetectionButtonPressed(_ button: UIButton) {
         guard let configuration = arView.session.configuration as? ARWorldTrackingConfiguration else {
             return

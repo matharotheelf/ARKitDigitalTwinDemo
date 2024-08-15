@@ -1,5 +1,5 @@
 /*
-See LICENSE folder for this sample’s licensing information.
+See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
 Helper functions and convenience extensions for system types.
@@ -97,7 +97,6 @@ extension ARMeshGeometry {
 
 extension Scene {
     // Add an anchor and remove it from the scene after the specified number of seconds.
-/// - Tag: AddAnchorExtension
     func addAnchor(_ anchor: HasAnchoring, removeAfter seconds: TimeInterval) {
         guard let model = anchor.children.first as? HasPhysics else {
             return
