@@ -19,3 +19,11 @@ xcuserdata/
 
 **/*.playground/playground.xcworkspace/xcshareddata/*
 !**/*.playground/playground.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+
+# # Swift Package Manager
+# Packages/
+# Package.resolved
+# .swiftpm
+#
+# # Pods
+# Pods/
